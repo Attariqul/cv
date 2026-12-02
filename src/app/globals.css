@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #090c12;
+  --bg-surface: #121721;
+  --bg-elevated: #171e2b;
+  --border-subtle: #20293a;
+  --border-amber: rgba(245, 158, 11, 0.35);
+  --accent: #f59e0b;
+  --accent-strong: #ea580c;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Keyboard accessibility focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Signature top-right amber ambient corner glow matching reference cards */
+.card-amber-glow {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.card-amber-glow::before {
+  content: '';
+  position: absolute;
+  top: -48px;
+  right: -48px;
+  width: 150px;
+  height: 150px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(245, 158, 11, 0.2) 0%,
+    rgba(234, 88, 12, 0.06) 45%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+.card-amber-glow:hover {
+  border-color: var(--border-amber);
+}
+
+/* Hero orbital glowing ring */
+.hero-orbital-ring {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(245, 158, 11, 0.22) 0%,
+    rgba(234, 88, 12, 0.08) 42%,
+    rgba(9, 12, 18, 0) 70%
+  );
+}
+
+.amber-pill-cta {
+  background: linear-gradient(90deg, #f59e0b 0%, #ea580c 100%);
+  color: #090c12;
+  box-shadow: 0 8px 28px -6px rgba(245, 158, 11, 0.45);
+  transition: filter 160ms ease, transform 160ms ease;
+}
+
+.amber-pill-cta:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+@keyframes pulseSlow {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulseSlow 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-pulse-slow,
+  .animate-ping,
+  .card-amber-glow,
+  .amber-pill-cta {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Clean A4 Resume Print Stylesheet */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 10.5pt !important;
+    line-height: 1.45 !important;
+  }
+
+  .no-print,
+  header,
+  footer,
+  form {
+    display: none !important;
+  }
+
+  main,
+  section {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+    margin: 0 !important;
+    border-color: #e2e8f0 !important;
+    break-inside: avoid-page;
+  }
+
+  .card-amber-glow,
+  .print-surface {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+
+  .card-amber-glow::before {
+    display: none !important;
+  }
+
+  * {
+    color: #0f172a !important;
+    background-image: none !important;
+    text-shadow: none !important;
+  }
+
+  .print-accent {
+    color: #b45309 !important;
+  }
+
+  .print-bar {
+    background-color: #d97706 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
